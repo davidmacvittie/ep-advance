@@ -206,7 +206,7 @@ End every packet with: "Draft plan. Confirm by recon and current conditions befo
 
 This skill has no builder of its own. You write the build code each time, following the layout rules, so every packet follows the same layout; only the trip data changes.
 
-1. **Read the layout first:** `reference/layout.md` gives every page, size, color and position. The pictures in `reference/pages/` show the finished DC sample pages; look at them and match them.
+1. **Read the layout first:** `reference/layout.md` gives every page, size, color and position. Follow it exactly.
 2. **Gather the data** with the steps above (mapping, traffic, weather and web search). Nothing here needs the user's computer.
 3. **Write one JSON file** for the trip, following `reference/schema.md`. Start from `examples/dc-atlas.json`, the public sample (a made-up trip in Washington DC), and replace every value. Keep the HTML-style tags the example uses (`<b>`, `<br/>`) and nothing else.
    - Strip maps: for each route put the full route geometry in `line` as [lon, lat] pairs, the tool's total in `meters` and `minutes`, and one event per turn or straight-on event with its point in `pt` ([lon, lat] of the step's maneuver), `side` L, R, S or empty, and a short `label`, `sub` and `text`. Mark checkpoints with `cp` and red spots with `red`. Your code measures miles along the line (layout.md, section 12).

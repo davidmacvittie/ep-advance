@@ -1,8 +1,8 @@
 # Site advance PDF: layout rules
 
-Read this file before you write the code that builds the packet. It gives every size, color and position, so each packet follows the same 7-page layout. The pictures in `reference/pages/` show the finished pages of the Kennedy Center test; look at them first and match them. All venue facts go in one `venue.json` shaped like `examples/venue-example.json`.
+Read this file before you write the code that builds the packet. It gives every size, color and position, so each packet follows the same 7-page layout. All venue facts go in one `venue.json` shaped like `examples/venue-example.json`.
 
-Write the build code yourself in Python: `pillow` for the map pictures and `reportlab` for the PDF. Draw the PDF straight onto a canvas (fixed positions, no flowing pages). Build page 1 first, look at it, then add the rest. Fix anything that does not match the pictures before you hand the PDF over.
+Write the build code yourself in Python: `pillow` for the map pictures and `reportlab` for the PDF. Draw the PDF straight onto a canvas (fixed positions, no flowing pages). Build page 1 first, look at it, then add the rest. Fix anything that does not match this layout before you hand the PDF over.
 
 ## 1. Page frame
 

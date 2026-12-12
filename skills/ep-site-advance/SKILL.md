@@ -117,7 +117,7 @@ Navy header band, built-in Helvetica font, palette: navy #0F1B2D, amber #E3A33B,
 
 ## How to build it
 This skill has no scripts. You write the build code each time from the layout rules, so every venue gets the same 7-page layout. All venue facts go in one venue.json; copy examples/venue-example.json (the Kennedy Center test) and replace every value.
-1. Read reference/layout.md (every page, size, color and position) and look at the finished pages in reference/pages/.
+1. Read reference/layout.md (every page, size, color and position) and follow it exactly.
 2. Make a work folder with an img/ subfolder. Save the Mapbox satellite image as img/site.jpg: 2000x1600 at @2x, centered on the venue, zoom 17 (18 for a small site). Put the same center and zoom in venue.json under "map".
 3. Look at the image and fill in "map": entrance points (pixel x, y on the 2000x1600 image), arrows, crowd zones, notes, four 700x560 crop boxes, and a Street View viewpoint on the street outside each point with the heading toward it.
 4. Write code (Python with pillow) that draws the overview, the close-ups and the viewpoints as layout.md section 6 says. Look at the overview and fix any label that sits on the wrong spot before going on.

@@ -1,8 +1,8 @@
 # Route advance PDF: layout rules
 
-Read this file before you write the code that builds the packet. It gives every size, color and position, so each packet looks the same. The pictures in `reference/pages/` show the finished pages of the DC sample; look at them first and match them. The trip data comes from one JSON file shaped like `examples/dc-atlas.json` (fields in `schema.md`).
+Read this file before you write the code that builds the packet. It gives every size, color and position, so each packet looks the same. The trip data comes from one JSON file shaped like `examples/dc-atlas.json` (fields in `schema.md`).
 
-Write the build code yourself, in Python with the `reportlab` library (and `pillow` to read image sizes). Build in this order and look at each page as you go: page frame, page 1, cover, trip map, one leg map page, one strip page, then the rest. Fix anything that does not match the pictures before you hand the PDF over.
+Write the build code yourself, in Python with the `reportlab` library (and `pillow` to read image sizes). Build in this order and look at each page as you go: page frame, page 1, cover, trip map, one leg map page, one strip page, then the rest. Fix anything that does not match this layout before you hand the PDF over.
 
 ## 1. Page frame
 

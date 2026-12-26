@@ -47,7 +47,7 @@ Paragraphs are drawn with their top at a given y and return the y under them, so
 
 The satellite image is the JPEG named "site", 2000 x 1600 pixels (Mapbox static, satellite, @2x, centered on `center` at `zoom` in the `map` section, 17 or 18). Every pixel position in the venue data file is on that image.
 
-**Pixel to lat/lon:** with the center pixel (1000, 800) at the map `center`, KX = 256 x 2^zoom x 2 / 360 pixels per degree of longitude and KY = KX / cos(center latitude) pixels per degree of latitude. A pixel (x, y) is at longitude center_lon + (x - 1000) / KX and latitude center_lat - (y - 800) / KY.
+**Pixel to lat/lon:** with the center pixel (1000, 800) at the map `center`, KX = 512 x 2^zoom x 2 / 360 pixels per degree of longitude (Mapbox maps count 512 pixels to a tile, doubled at @2x) and KY = KX / cos(center latitude) pixels per degree of latitude. A pixel (x, y) is at longitude center_lon + (x - 1000) / KX and latitude center_lat - (y - 800) / KY.
 
 **Overview (a JPEG named "overview", quality 88)**, drawn on a transparent layer over the image, in this order:
 
@@ -57,7 +57,7 @@ The satellite image is the JPEG named "site", 2000 x 1600 pixels (Mapbox static,
 4. Arrow labels: bold 30 purple text with a 5 px white outline, centered on `label_xy`.
 5. Warnings: an amber triangle (40 px up, 44 px either side, 34 px down) with a white outline and a bold white "!".
 6. Notes: the same label box, size 28, the text's left-middle at `xy`: amber box with navy text (style amber) or dark grey box with white text (style grey).
-7. Scale bar: 50 m long (meters per pixel = 156543.03392 x cos(lat) / 2^zoom / 2), navy, 8 px thick with end ticks, on a white box at 86% opacity, starting at (70, 1500), with "50 m" in bold 30 navy above it.
+7. Scale bar: 50 m long (meters per pixel = 156543.03392 x cos(lat) / 2^zoom / 4), navy, 8 px thick with end ticks, on a white box at 86% opacity, starting at (70, 1500), with "50 m" in bold 30 navy above it.
 8. North arrow: a white circle radius 50 at (120, 120) with a navy arrow shape pointing up and "N" in bold 32 white under it.
 9. Place labels (river, park names): bold 34 white at 78% opacity, centered.
 

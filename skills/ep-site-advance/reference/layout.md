@@ -1,12 +1,12 @@
 # Site advance PDF: layout rules
 
-Read this file before you write the code that builds the packet. It gives every size, color and position, so each packet follows the same 7-page layout. All venue facts go in one `venue.json` shaped like `examples/venue-example.json`.
+Read this file before you draw the packet. It gives every size, color and position, so each packet follows the same 7-page layout. All venue facts go in one venue data file shaped like `examples/venue-example.json`.
 
-Write the build code yourself in Python: `pillow` for the map pictures and `reportlab` for the PDF. Draw the PDF straight onto a canvas (fixed positions, no flowing pages). Build page 1 first, look at it, then add the rest. Fix anything that does not match this layout before you hand the PDF over.
+You write the drawing code for each packet, with the picture and PDF tools you already have. Draw the map pictures first, then the PDF. Draw the PDF straight onto a canvas (fixed positions, no flowing pages). Build page 1 first, look at it, then add the rest. Fix anything that does not match this layout before you hand the PDF over.
 
 ## 1. Page frame
 
-- **Paper:** US Letter, landscape (792 x 612 pt). Margin **M = 28 pt** on every side. Coordinates below are in points from the bottom-left corner, as reportlab uses them.
+- **Paper:** US Letter, landscape (792 x 612 pt). Margin **M = 28 pt** on every side. Coordinates below are in points from the bottom-left corner, y going up.
 - **Header on every page:** a navy rounded rectangle (6 pt corners) from x = M to 792 - M, 42 pt tall, its top at 612 - M. In it: a white circle radius 12 at (M + 22, 612 - M - 21) with the page number in bold 11 navy centered; the page title in bold 15 white at (M + 44, 612 - M - 19); the subtitle (`sub`) in 7.6 white at (M + 44, 612 - M - 33). At the right, a pill in #2A3A55, 108 x 16 with 8 pt corners, its left at 792 - M - 118 and bottom at 612 - M - 29, with "SITE ADVANCE  |  <CODE>" in bold 7 white centered.
 - Page titles: "<short>: At a Glance", "<short>: Overview Map", "Site Advance Checklist", "<short>: Entrances Up Close", "<short>: Advance Report", "<short>: After-Event Report", "<short>: How Sure Are We".
 - **Footer on every page:** a navy band from x = M to 792 - M, 16 pt tall, bottom at M - 6. Left (M + 8, M - 1), bold 6.6 white: "<footer_tag>  |  SITE ADVANCE  |  <CODE>". Centered at 396 + 40: "Draft. Confirm on your visit and with current conditions before use. Team only. Do not forward." in 6.6 white. Right-aligned at 792 - M - 8: "Page n of 7" in bold 6.6.
@@ -15,7 +15,7 @@ Write the build code yourself in Python: `pillow` for the map pictures and `repo
 
 ## 2. Fonts
 
-Use the fonts built into reportlab: **Helvetica**, **Helvetica-Bold**, **Helvetica-Oblique**, registered as one family so `<b>` and `<i>` work inside paragraphs. Keep text plain ASCII. For the map pictures (pillow), use a bold TrueType font found on the system (for example DejaVuSans-Bold or LiberationSans-Bold under /usr/share/fonts); if none is found, use `ImageFont.load_default(size=...)`. Never ship or download a font.
+Use the standard fonts every PDF has built in: **Helvetica**, **Helvetica-Bold**, **Helvetica-Oblique**, registered as one family so `<b>` and `<i>` work inside paragraphs. Keep text plain ASCII and write "and" instead of an ampersand. For the map pictures, use a bold sans font you already have (for example DejaVu Sans Bold or Liberation Sans Bold); if there is none, use the drawing tool's default font at the size given. Use only fonts you already have.
 
 ## 3. Colors
 
@@ -41,15 +41,15 @@ Paragraphs are drawn with their top at a given y and return the y under them, so
 - **Band:** a rounded rectangle (4 pt corners) 18 pt tall (14 pt for a sub-band) with its title in UPPER CASE, bold 9 white (8 for a sub-band), 8 pt in.
 - **Point mark:** 12 pt across: a filled circle in the point's color (blue = link blue, navy, amber, grey) with a 0.8 pt white outline and its letter or number in white bold (font size 0.62 x 12 for one character, 0.5 x 12 for two); an orange ring (1.4 pt, radius 7.6) around it when the spot was read from the map.
 - **Icons** (radius r, drawn with shapes): hospital = red circle with a white plus; police = blue circle with a white shield; fire = orange circle with a white flame; secure = green circle with a white house; car = gray (#8A94A6) circle with a white car; event = purple circle with a white ticket; warn = amber triangle with a white "!"; spot = red circle with a white bold "!"; sunset = amber circle; moon = pale blue (#C9D3E3) circle.
-- **QR code:** reportlab's own QR widget, scaled to a square, and a tap link over the same square.
+- **QR code:** drawn as vector squares by the PDF tool's own QR barcode, scaled to a square, and a tap link over the same square.
 
-## 6. Map pictures (pillow)
+## 6. Map pictures
 
-The satellite image is `img/site.jpg`, 2000 x 1600 pixels (Mapbox static, satellite, @2x, centered on `map.center` at `map.zoom`, 17 or 18). Every pixel position in `venue.json` is on that image.
+The satellite image is the JPEG named "site", 2000 x 1600 pixels (Mapbox static, satellite, @2x, centered on `center` at `zoom` in the `map` section, 17 or 18). Every pixel position in the venue data file is on that image.
 
-**Pixel to lat/lon:** with the center pixel (1000, 800) at `map.center`, KX = 256 x 2^zoom x 2 / 360 pixels per degree of longitude and KY = KX / cos(center latitude) pixels per degree of latitude. A pixel (x, y) is at longitude center_lon + (x - 1000) / KX and latitude center_lat - (y - 800) / KY.
+**Pixel to lat/lon:** with the center pixel (1000, 800) at the map `center`, KX = 256 x 2^zoom x 2 / 360 pixels per degree of longitude and KY = KX / cos(center latitude) pixels per degree of latitude. A pixel (x, y) is at longitude center_lon + (x - 1000) / KX and latitude center_lat - (y - 800) / KY.
 
-**Overview (`img/overview.jpg`, quality 88)**, drawn on a transparent layer over the image, in this order:
+**Overview (a JPEG named "overview", quality 88)**, drawn on a transparent layer over the image, in this order:
 
 1. Crowd zones: each polygon filled amber at 35% opacity with an amber outline.
 2. Arrows: a hand-drawn look. Split each path into 8 steps per segment and nudge each step up to 2.5 px at random (seed it by the arrow's number so it is the same each run). Draw that line 16 px wide in white (80% opacity), then 9 px wide in dark purple on top, joints rounded, ending both at the arrowhead's base so nothing pokes past its tip. At the end, a filled purple arrowhead 34 px long with a white outline, opening 0.5 radians either side.
@@ -61,11 +61,11 @@ The satellite image is `img/site.jpg`, 2000 x 1600 pixels (Mapbox static, satell
 8. North arrow: a white circle radius 50 at (120, 120) with a navy arrow shape pointing up and "N" in bold 32 white under it.
 9. Place labels (river, park names): bold 34 white at 78% opacity, centered.
 
-**Close-ups (`img/crop-<key>.jpg`, quality 90):** draw the same layers without the point labels, notes, scale, north arrow and place labels, then cut each crop box (700 x 560 px). In the bottom-left corner of each close-up, 10 px in, put a locator: the whole satellite image shrunk to 230 x 184 on a white border 4 px wide, with a red (220, 40, 40) 4 px box showing where the close-up is, and the `locator_label` in bold 14 white with a 3 px navy outline at `locator_xy` (a pixel on the full 2000 x 1600 image, scaled down with it).
+**Close-ups (one JPEG per crop box, named "crop" and its key, quality 90):** draw the same layers without the point labels, notes, scale, north arrow and place labels, then cut each crop box (700 x 560 px). In the bottom-left corner of each close-up, 10 px in, put a locator: the whole satellite image shrunk to 230 x 184 on a white border 4 px wide, with a red (220, 40, 40) 4 px box showing where the close-up is, and the `locator_label` in bold 14 white with a 3 px navy outline at `locator_xy` (a pixel on the full 2000 x 1600 image, scaled down with it).
 
-**Street View viewpoints:** turn each `map.viewpoints` pixel into lat/lon (6 decimals) and keep its heading. Links:
-- Street View: `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=<lat>,<lon>&heading=<deg>` (leave out `&heading=` when there is none).
-- Plain map: `https://www.google.com/maps/search/?api=1&query=<lat>,<lon>`.
+**Street View viewpoints:** turn each pixel in the map `viewpoints` into lat/lon (6 decimals) and keep its heading. Make the links in the official Google Maps URLs format (secure link to the main Google site, the path, then a question mark, `api` set to 1 and the other values):
+- Street View: the Street View form (path "maps/@"), with `map_action` pano, `viewpoint` latitude,longitude and `heading` in degrees (leave `heading` out when there is none).
+- Plain map: the search form (path "maps/search/"), with `query` latitude,longitude.
 
 Look at the overview before going on. Fix any mark or label that sits on the wrong spot.
 
@@ -75,7 +75,7 @@ Left column x = M, 380 pt wide. Right column from x = M + 398 to 792 - M.
 
 - Left: section "The venue", then `venue_rows` as a two-column table (64 pt label, no header). 10 pt gap. Section "Nearest help", then `help_rows` (84 pt label), then `help_note` in sm, 4 pt under. 8 pt gap. Section "Getting there", then `getting_there` (84 pt label).
 - Right: section "Data inputs required", `inputs` as a table (96 pt label), then the line "That's all the user gave. Everything else in this packet was pulled from public sources." in sm. 10 pt gap. Section "Light" with the sunset icon: the three `light` entries side by side, each a radius 8 icon, the time in bold 9 ink and its label in 6.8 slate under it. 32 pt gap. Section "Worth knowing" with the warn icon: each line with its icon (radius 6.5) and the text in s, 5 pt apart.
-- **The Clash**, across the bottom, base line at y = 98: title "THE CLASH: PUBLIC ACTIVITY VS. <CODE>" in bold 10 navy at y = 150. The time axis runs from x = M + 70 to 792 - M - 20 between `clash.start` and `clash.end`. A thin line-color tick every 30 minutes from y = 68 to 136, with the time ("6:30 PM") in 6.5 slate at y = 58. Row labels at the left in bold 7.2 slate: "Public" at y = 115 and the code name at y = 83. Public bars: 16 pt tall from y = 108, amber pale (or red pale when `color` is red), text in bold 6.8 ink 6 pt in. The visit bar: link blue, 16 pt tall from y = 76, from arrival to leaving, with the event text in bold 6.8 white. Red dots radius 4 at arrival and leaving on the visit bar; their labels in bold 6.8 red at y = 46 (arrival left-aligned 4 pt left of its dot, leaving right-aligned 30 pt past its dot but never past 792 - M).
+- **The Clash**, across the bottom, base line at y = 98: title "THE CLASH: PUBLIC ACTIVITY VS. <CODE>" in bold 10 navy at y = 150. The time axis runs from x = M + 70 to 792 - M - 20 between `start` and `end` in the `clash` section. A thin line-color tick every 30 minutes from y = 68 to 136, with the time ("6:30 PM") in 6.5 slate at y = 58. Row labels at the left in bold 7.2 slate: "Public" at y = 115 and the code name at y = 83. Public bars: 16 pt tall from y = 108, amber pale (or red pale when `color` is red), text in bold 6.8 ink 6 pt in. The visit bar: link blue, 16 pt tall from y = 76, from arrival to leaving, with the event text in bold 6.8 white. Red dots radius 4 at arrival and leaving on the visit bar; their labels in bold 6.8 red at y = 46 (arrival left-aligned 4 pt left of its dot, leaving right-aligned 30 pt past its dot but never past 792 - M).
 
 ## 8. Page 2: Overview Map
 
@@ -85,7 +85,7 @@ Left column x = M, 380 pt wide. Right column from x = M + 398 to 792 - M.
 
 ## 9. Page 3: Site Advance Checklist
 
-The checklist words are fixed in SKILL.md. Print them exactly; never change a line for a venue.
+The checklist words are fixed in the skill's "Fixed checklist" section. Print them exactly; never change a line for a venue.
 
 - The intro line in style b at the top.
 - Three columns, each (792 - 2M - 24) / 3 wide with 12 pt between, starting 22 pt under TOP:
@@ -106,7 +106,7 @@ The checklist words are fixed in SKILL.md. Print them exactly; never change a li
 
 All tables here are fill-in tables (grid, no zebra), full width unless noted, 6 pt apart.
 
-- Intro in b (words in SKILL.md).
+- Intro in b (words in the skill's packet section).
 - Visit table: Visited (date, time) 180 / Advance by 150 / Met with (role) 230 / Same weekday and hour? (the rest), one empty row with "Yes  /  No" in the last cell.
 - Entrance table: Entrance 104 / Open when 66 / Staffed / locked 76 / Steps? Y/N 48 / What gets you in 96 / Overlooked by 100 / Notes (lighting, cameras, crowd, curb) (the rest). One row per `report_entrances` entry, then "S  Service / loading" and "Other found:".
 - Below, left (380 pt wide): Inside / Where / notes (140 pt label): Holding room; Shelter room (locks, no windows); Event space; Restrooms; Two ways out of each room; AED, bleed kit, medical staff; Screening, armed check-in; Elevator held / freight; Guest list, effects, press areas; Phone signal / Wi-Fi.
@@ -117,7 +117,7 @@ All tables here are fill-in tables (grid, no zebra), full width unless noted, 6 
 
 ## 12. Page 6: After-Event Report (fill in)
 
-- Intro in b (words in SKILL.md).
+- Intro in b (words in the skill's packet section).
 - Table: Event date 150 / Venue 220 / Team lead 170 / Filled in by (name, date), one row 8 pt padded.
 - 8 pt lower: What went to plan 130 / As planned? 70 / What changed: Arrival, Inside the venue, Departure, Other, each with "Yes  /  No".
 - 8 pt lower: Incidents 52 / Time 50 / What happened 260 / Action taken 210 / Who was told, rows 1 to 5.

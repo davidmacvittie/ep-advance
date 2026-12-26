@@ -12,7 +12,7 @@ The packet gives the advance person information and a path to follow; they make 
 Audience: 1-3 person teams protecting medium-threat executives or public figures in the US. Keep it simple: the packet pulls public information to help the person who advances the venue and greets the principal there, and the same checklist works for any venue with no per-client changes. The team skips any checklist line that doesn't apply. Keep only what prevents a real mistake. Icons and maps over text. Same pages, same order, same words every time.
 
 ## Rules
-- Use only Claude's own tools: web search and fetch, the map connectors the user has (Mapbox, TomTom), and file and PDF tools. Nothing runs on the user's computer.
+- Use only Claude's own tools: web search, reading web pages, the map connectors the user has (Mapbox, TomTom), and file and PDF tools. Nothing touches the user's computer.
 - Public information only. Never contact the venue, sign in anywhere, book, or fill in forms. Questions for the venue go on the checklist for the team to ask.
 - Use a code name for the principal (default ATLAS, or the one the user gives). Never put the principal's real name, home address or phone in the packet.
 - Mark every item seen only on a map, or guessed, as "confirm on recon" (orange on the map and in tables). Say where each fact came from in a few words.
@@ -40,7 +40,7 @@ If any of the three is missing, ask for it in one short message. Never ask for a
 6. Social leak check: search the venue and event names, and the principal's name with the venue, for public posts that announce the visit.
 
 ## The packet (fixed format, landscape letter, 7 pages)
-The packet gives information and a path to follow. It does not pick the principal's door or tell the team how to run the visit: the advance person decides that after going in person. Header on every page: "<Venue>: <Page name>", subtitle with address, date, arrival and departure times, "Orange = check on your visit". Tag "SITE ADVANCE | <CODE NAME>". Footer: sample or classification line, the draft line, "Team only. Do not forward.", page x of 7.
+The packet gives information and a path to follow. It does not pick the principal's door or tell the team how to handle the visit: the advance person decides that after going in person. Header on every page: "<Venue>: <Page name>", subtitle with address, date, arrival and departure times, "Orange = check on your visit". Tag "SITE ADVANCE | <CODE NAME>". Footer: sample or classification line, the draft line, "Team only. Do not forward.", page x of 7.
 
 1. **At a glance**: a "Data inputs required" box listing the three things the user gave (site location, event date and time, principal's ETA), with the line "That's all the user gave. Everything else in this packet was pulled from public sources."; venue facts table (type and capacity, every public entrance, box office, public rules such as bag search and re-entry, what's known inside, parking); nearest help (hospital with trauma level, fire and EMS, police, each with drive time and the date read); getting there (car stop: pick on the visit; backup car: optional, away from the main car, keys with the main PPS); light (sunset, full dark, arrival); "Worth knowing" lines with icons, stated as facts; **The Clash** timeline of public activity vs. the visit on one time axis.
 2. **Overview map**: satellite image, north up, 50 m scale. Label every public entrance found as an option (1, 2, 3...), the service or loading side if seen (S, marked unknown), garage entrances (G) and any public line or crowd zone. Draw hand-drawn style purple arrows with short labels for the ways in from the street (for example "walk in from District Sq, ~60 m", "in from Maine Ave"). Arrows show what's there, not a chosen door. Orange ring = spot read from the map. Side table: every point, its source, and a Street View link.
@@ -108,20 +108,19 @@ Footnote: "Checklist paraphrased from *Introduction to Executive Protection* (ch
 Not in this packet: comms plans and code words (each team uses its own), emergency drills, routes and hospital drives.
 
 ## Street View
-Google's geo guidelines don't allow Street View pictures in print, so never put Street View images in the PDF. Each entrance gets a Google Maps link (allowed in print, including as a QR code) that opens Street View at the street outside it:
-https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=LAT,LON&heading=DEG
-Pick the viewpoint on the street in front of the entrance and the heading toward it. For a point with no useful heading, use a plain map link: https://www.google.com/maps/search/?api=1&query=LAT,LON
+Google's geo guidelines don't allow Street View pictures in print, so never put Street View images in the PDF. Each entrance gets a Google Maps link (allowed in print, including as a QR code) that opens Street View at the street outside it. Use the official Google Maps URLs format (secure link to the main Google site, the path, then a question mark, `api` set to 1 and the other values): the Street View form, with `map_action` set to pano, `viewpoint` set to latitude,longitude and `heading` in degrees.
+Pick the viewpoint on the street in front of the entrance and the heading toward it. For a point with no useful heading, use a plain map link in the same format: the search form, with `query` set to latitude,longitude.
 
 ## Visual standards
 Navy header band, built-in Helvetica font, palette: navy #0F1B2D, amber #E3A33B, green #2F7D57, red #B83A3A, blue #1F5FBF, orange #D9772B for "confirm on recon". Icons: red cross hospital, blue shield police, orange flame fire, green house secure or door, amber triangle warning, grey car. Keep each page to one screen; no page runs over.
 
 ## How to build it
-This skill has no scripts. You write the build code each time from the layout rules, so every venue gets the same 7-page layout. All venue facts go in one venue.json; copy examples/venue-example.json (the Kennedy Center test) and replace every value.
-1. Read reference/layout.md (every page, size, color and position) and follow it exactly.
-2. Make a work folder with an img/ subfolder. Save the Mapbox satellite image as img/site.jpg: 2000x1600 at @2x, centered on the venue, zoom 17 (18 for a small site). Put the same center and zoom in venue.json under "map".
+This skill is written rules only. You draw each packet fresh from the layout rules, with drawing code you write for it, so every venue gets the same 7-page layout. All venue facts go in one venue data file; copy `examples/venue-example.json` (the Kennedy Center test) and replace every value.
+1. Read `reference/layout.md` (every page, size, color and position) and follow it exactly.
+2. Make a work folder for the data file and the pictures. Save the Mapbox satellite image there as a JPEG named "site": 2000x1600 at double resolution (@2x), centered on the venue, zoom 17 (18 for a small site). Put the same center and zoom in the data file under "map".
 3. Look at the image and fill in "map": entrance points (pixel x, y on the 2000x1600 image), arrows, crowd zones, notes, four 700x560 crop boxes, and a Street View viewpoint on the street outside each point with the heading toward it.
-4. Write code (Python with pillow) that draws the overview, the close-ups and the viewpoints as layout.md section 6 says. Look at the overview and fix any label that sits on the wrong spot before going on.
-5. Fill in the rest of venue.json (page 1 rows, help, light, worth knowing, the Clash, points table, entrance cells, report entrance rows, checked and not checked, sources). Write code (Python with reportlab, built-in Helvetica fonts) that draws the 7 pages as layout.md sections 7 to 13 say. The checklist and both reports are fixed; never change them per venue. If any page runs past its footer, shorten the venue text.
+4. Draw the overview, the close-ups and the viewpoints as section 6 of the layout rules says. Look at the overview and fix any label that sits on the wrong spot before going on.
+5. Fill in the rest of the data file (page 1 rows, help, light, worth knowing, the Clash, points table, entrance cells, report entrance rows, checked and not checked, sources). Draw the 7 pages as a PDF, with the standard built-in Helvetica fonts, as sections 7 to 13 of the layout rules say. The checklist and both reports are fixed; never change them per venue. If any page runs past its footer, shorten the venue text.
 6. Render every page to an image and look at each one before sending.
 
 ## Output

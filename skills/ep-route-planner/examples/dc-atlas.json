@@ -130,8 +130,8 @@
   "source": "AccuWeather  |  Washington DC (Ellipse)",
   "day": "FRI",
   "date": "11/20",
-  "high": "56\u00b0",
-  "low": "40\u00b0",
+  "high": "56°",
+  "low": "40°",
   "tag": "NORMAL FOR THE DATE, NOT A FORECAST",
   "sunset": "4:51 PM",
   "dark": "5:19 PM",
@@ -148,7 +148,7 @@
  },
  "trip_map": {
   "title": "All three legs, primary routes",
-  "image": "img/overview-map.png",
+  "image": "overview-map",
   "legend": [
    [
     "blue",
@@ -214,7 +214,7 @@
   {
    "title": "Willard to The Anthem",
    "depart": "5:30 PM",
-   "map_image": "img/leg1-map.png",
+   "map_image": "leg1-map",
    "primary": [
     "Penn Ave west, left 15th St, left Penn Ave east, right 9th St NW into the 9th St Expressway tunnel under the Mall, on to Maine Ave and Water St SW",
     "1.7 mi",
@@ -698,7 +698,7 @@
   {
    "title": "The Anthem to Fiola Mare",
    "depart": "8:00 PM",
-   "map_image": "img/leg2-map.png",
+   "map_image": "leg2-map",
    "primary": [
     "Out to Maine Ave SW, Independence Ave SW west, Potomac Freeway (I-66) north, Rock Creek Pkwy, 27th St ramp, K St NW west under the Whitehurst Fwy, sharp left into Washington Harbour",
     "3.2 mi",
@@ -1287,7 +1287,7 @@
   {
    "title": "Fiola Mare to the Willard",
    "depart": "10:15 PM",
-   "map_image": "img/leg3-map.png",
+   "map_image": "leg3-map",
    "primary": [
     "K St NW east (under the Whitehurst Fwy, through the Washington Circle underpass), right 17th St, left H St, right 14th St, right Penn Ave",
     "2.0 mi",
@@ -1783,7 +1783,7 @@
   {
    "kicker": "STOP 0  |  START AND END",
    "title": "InterContinental The Willard, 1401 Pennsylvania Ave NW",
-   "image": "img/stop-willard.jpg",
+   "image": "stop-willard",
    "caption": "H = the hotel. D = where the car stops (map routing point), Pennsylvania Ave side. B = backup point, F St NW. R = rally point. Satellite: Mapbox, Maxar.",
    "overview": "A large historic hotel on the corner of Pennsylvania Ave and 14th St NW, with F St NW on its north side and the Hotel Washington to the west. Two blocks from the White House.",
    "rows": [
@@ -1832,7 +1832,7 @@
   {
    "kicker": "STOP 1  |  ARRIVE ABOUT 5:43 PM, DEPART 8:00 PM",
    "title": "The Anthem, 901 Wharf St SW",
-   "image": "img/stop-anthem.jpg",
+   "image": "stop-anthem",
    "caption": "A = The Anthem. D = where the car stops, District Sq SW at Water St. R = rally and backup point, InterContinental The Wharf. Satellite: Mapbox, Maxar.",
    "overview": "Music venue inside The Wharf, a dense mixed-use district on the Washington Channel. The front is on Wharf St SW, a shared street busy with people walking. Maine Ave SW runs along the land side.",
    "rows": [
@@ -1883,7 +1883,7 @@
   {
    "kicker": "STOP 2  |  ARRIVE ABOUT 8:15 PM, DEPART 10:15 PM",
    "title": "Fiola Mare, 3050 K St NW (Washington Harbour)",
-   "image": "img/stop-fiola.jpg",
+   "image": "stop-fiola",
    "caption": "F = the restaurant. E = where the car stops, K St NW at 31st St. R = rally point, the Ritz-Carlton Georgetown. Satellite: Mapbox, Maxar.",
    "overview": "Restaurant at the west end of Washington Harbour, a riverfront complex on the Potomac below K St and the Whitehurst Freeway. Cars reach it only from K St. The restaurant sits on the waterfront about 90 yards south of the K St curb.",
    "rows": [
@@ -1944,7 +1944,7 @@
     "10 min",
     "12 min",
     "5 min",
-    "Level I per gwhospital.com"
+    "Level I per the hospital's site"
    ],
    [
     "MedStar Washington Hospital Center, Irving St NW",
@@ -1952,7 +1952,7 @@
     "21 min",
     "21 min",
     "22 min",
-    "Level I per medstarhealth.org"
+    "Level I per the hospital's site"
    ],
    [
     "MPD First District, 101 M St SW",
@@ -2104,7 +2104,7 @@
    ]
   ],
   "day_of": [
-   "Day before: re-drive anything that changed, and re-run the events check (page 3).",
+   "Day before: re-drive anything that changed, and repeat the events check (page 3).",
    "30 minutes before each departure: closures, traffic, local news, White House area closures.",
    "Forecast that morning and again at 4 PM. Concert time at The Anthem and Fiola Mare's hours.",
    "Fuel full, phone charged, packet on the driver's phone. Site advance in place at The Anthem by 5:30 PM."

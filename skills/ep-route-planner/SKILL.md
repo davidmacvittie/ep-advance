@@ -1,6 +1,6 @@
 ---
 name: ep-route-planner
-description: Builds a route advance for a 1-3 person protection drive team from a list of addresses and a date and time - a primary and two alternate routes per leg with strip maps, predictable spots with an "if blocked, go" for each, hospital runs turn by turn, a rally point per stop, a citywide events check, green or amber verdicts (red is left to the team), an overhead view of each stop with its drop-off, backup and rally points on the leg map page, labeled QR codes (each route loaded into Google Maps, plus a pin and a Street View for each place), timing, and a one-page checklist for recon, day-of and comms. Use when someone gives addresses for a client move and asks for a route advance, route card, drive plan, or advance package for the drive team. Works best with the Mapbox, TomTom and AccuWeather connectors.
+description: Builds a route advance for a 1-3 person protection drive team from a list of addresses and a date and time - a primary and two alternate routes per leg with strip maps, predictable spots with an "if blocked, go" for each, hospital runs turn by turn, a rally point per stop, a citywide events check, green or amber verdicts (red is left to the team), an overhead view of each stop with its drop-off, backup and rally points on the leg map page, labeled QR codes (each route loaded into Google Maps, plus a pin and a Street View for each place), timing, and a one-page checklist for recon, day-of and comms. Use when someone gives addresses for a client move and asks for a route advance, route card, drive plan, or advance packet for the drive team. Works best with the Mapbox, TomTom and AccuWeather connectors.
 ---
 
 # EP route advance (drive team packet)
@@ -11,7 +11,7 @@ The team is small (1-3 people, often with the agent driving). The work is medium
 
 The team may run one car, or have a lead or follow car. The plan is the same either way: same routes, spots, stops, hospital run, comms and verdicts. Don't say the team has no extra car. If the user says there is a lead or follow car, add only three things: its role at each stop (for example, holding the backup point), its place in the checkpoint calls, and its place on the checklist's comms lines.
 
-You use only Claude's own tools: web search, web fetch, and the connectors below. Never ask for or use anything on the user's computer.
+You use only Claude's own tools: web search, reading web pages, and the connectors below. Never ask for or use anything on the user's computer.
 
 ## 0. Check the connectors first
 
@@ -21,19 +21,17 @@ Before anything else, look at your own tool list for the three recommended conne
 - **TomTom:** live traffic, closures and roadworks, and alternate routes on short city legs.
 - **AccuWeather:** the forecast for the day of the move.
 
-If all three are there, say nothing about them and go on. If any is missing, tell the user in one short message which ones, what each adds and what the packet loses without it (Mapbox: map pages show an empty box and routes and times become estimates; TomTom: closures come only from city DOT or 511 sites and some short legs may have no alternate; AccuWeather: weather comes from web search or the normal for the date). Suggest connecting them in Claude's connector settings, then ask whether to wait or build now without them. Build only once they connect or say to go ahead, and list the missing ones under "How sure are we".
+If all three are there, say nothing about them and go on. If any is missing, tell the user in one short message which ones, what each adds and what the packet loses without it (Mapbox: map pages show an empty box and routes and times become estimates; TomTom: closures come only from city DOT or 511 sites and some short legs may have no alternate; AccuWeather: weather comes from web search or the normal for the date). Suggest connecting them in Claude, then ask whether to wait or build now without them. Build only once they connect or say to go ahead, and list the missing ones under "How sure are we".
 
 ## 1. Inputs
 
 The user should be able to give you just this and nothing more:
 
-```
-Start: <address or place>
-Stops: <address or place>, <time> (one line each, in order)
-End: <address or place>
-Date: <date>
-Departure time: <time>
-```
+- **Start:** address or place
+- **Stops:** address or place, and time (one line each, in order)
+- **End:** address or place
+- **Date**
+- **Departure time**
 
 Then ask once, in one short message, only for what you can't assume. Use these defaults and list them under Assumptions:
 
@@ -66,7 +64,7 @@ Search for what else is happening in the city during the move window, plus 15 mi
 - Other big crowds: festivals, parades, tree lightings, big-name visits, road races.
 - School zones, only if the move runs during school hours.
 
-Under the trip map, show only the two or three events that touch a route or a stop, as short lines (`events.key`): the event in bold, then its effect on us. Put an event that touches one leg in that route's strip notes too. Keep the full list in `events.rows`. Say "Nothing found" for each kind you checked and found nothing. Give the date you checked and say to check again the day before and 30 minutes before each move.
+Under the trip map, show only the two or three events that touch a route or a stop, as short lines (`key` in the `events` section): the event in bold, then its effect on us. Put an event that touches one leg in that route's strip notes too. Keep the full list in `rows` there. Say "Nothing found" for each kind you checked and found nothing. Give the date you checked and say to check again the day before and 30 minutes before each move.
 
 ## 3. Routes for each leg
 
@@ -106,7 +104,7 @@ The driver reads this page, not the map. Make one landscape page for the primary
 - **Nearest help:** trauma center (with level), police, fire, secure venue, with drive times from mid-leg. This is one of only two places safe havens appear. No phone numbers unless verified on the day.
 - For the alternate, also when to use it and where it joins the primary.
 
-Without a mapping connector, build the step table from a Google Maps directions link read by web fetch if possible; otherwise leave the strip page in with "Directions to confirm on recon". Name the main roads from web search, give a directions link per route, and mark every time as an estimate.
+Without a mapping connector, build the step table from a Google Maps directions page if you can read one; otherwise leave the strip page in with "Directions to confirm on recon". Name the main roads from web search, give a directions link per route, and mark every time as an estimate.
 
 ## 4. Choke points and closures
 
@@ -179,11 +177,11 @@ Show them as pills on the cover timeline, with no key there: page 1 explains the
 - Suggest ordinary code words that won't alarm the principal: switch to alternate, go to safe haven, medical, and cancel stop.
 - **If comms go down:** no answer at a checkpoint call, call once more, then text. No contact for 5 minutes, the car goes to that stop's rally point and the principal and agent walk there. Phones down, meet at the rally point, wait 15 minutes, then return to the start. List the rally points under the rule.
 - Say the packet goes only to people on the move, by an end-to-end encrypted app.
-- On the checklist page these become short tick lines (`recon.comms_checks`): code words agreed, comms-down rule briefed, the site advance's 10-minute call before each pick-up, packet sent only to people on the move.
+- On the checklist page these become short tick lines (`comms_checks` in the `recon` section): code words agreed, comms-down rule briefed, the site advance's 10-minute call before each pick-up, packet sent only to people on the move.
 
 ## 9. Output
 
-Produce the packet in this fixed order. If you can run code, build the PDF as section 10 says; otherwise use the same headings in text. Leave a section in with "None found" rather than dropping it.
+Produce the packet in this fixed order. If you can make a PDF, build it as section 10 says; otherwise use the same headings in text. Leave a section in with "None found" rather than dropping it.
 
 1. **How to read this plan (page 1, before the cover):** one page, plain words, in five separate areas with clear space between them. One line above them: the packet is a quick outline of public information; it does not replace the advance drive, and the checklist's page number.
    - **Information needed to build this plan:** required: locations (start, stops in order, end), date, departure time. Optional with defaults: principal code name, number of cars, greeter at the event site, time at each stop, risk level (Medium; for reviewers only).
@@ -204,23 +202,23 @@ End every packet with: "Draft plan. Confirm by recon and current conditions befo
 
 ## 10. Building the PDF
 
-This skill has no builder of its own. You write the build code each time, following the layout rules, so every packet follows the same layout; only the trip data changes.
+This skill is written rules only. You draw each packet fresh from the layout rules, with drawing code you write for it, so every packet follows the same layout; only the trip data changes.
 
 1. **Read the layout first:** `reference/layout.md` gives every page, size, color and position. Follow it exactly.
 2. **Gather the data** with the steps above (mapping, traffic, weather and web search). Nothing here needs the user's computer.
 3. **Write one JSON file** for the trip, following `reference/schema.md`. Start from `examples/dc-atlas.json`, the public sample (a made-up trip in Washington DC), and replace every value. Keep the HTML-style tags the example uses (`<b>`, `<br/>`) and nothing else.
-   - Strip maps: for each route put the full route geometry in `line` as [lon, lat] pairs, the tool's total in `meters` and `minutes`, and one event per turn or straight-on event with its point in `pt` ([lon, lat] of the step's maneuver), `side` L, R, S or empty, and a short `label`, `sub` and `text`. Mark checkpoints with `cp` and red spots with `red`. Your code measures miles along the line (layout.md, section 12).
-   - If the routing tool gives turn text but no turn coordinates (Mapbox Directions often does), read the turn points from the geometry as layout.md section 12 describes, and match them one for one to the tool's turn list; if the counts differ, look at the map before you go on. On freeway and long legs the geometry finds bends that are not turns (ramps, curving roads, driveways) and misses keep-left, keep-right and exit moves. There, pick the turns you need and place exits, interchanges and straight-on points at the nearest point on the line to the tool's location for them (side "" for straight-on, "L" or "R" for a keep or an exit).
-   - Images: one trip map, one map per leg and one overhead view per stop. Save each to an `img/` folder next to the JSON and give the path, like `img/leg1-map.png`. Get them from the mapping connector. If an image can't be saved, leave the path in: the page shows a box that says the image is not available, and you show the map in the chat instead.
+   - Strip maps: for each route put the full route geometry in `line` as [lon, lat] pairs, the tool's total in `meters` and `minutes`, and one event per turn or straight-on event with its point in `pt` ([lon, lat] of the step's maneuver), `side` L, R, S or empty, and a short `label`, `sub` and `text`. Mark checkpoints with `cp` and red spots with `red`. Measure the miles along the line as section 12 of the layout rules says.
+   - If the routing tool gives turn text but no turn coordinates (Mapbox Directions often does), read the turn points from the geometry as section 12 of the layout rules describes, and match them one for one to the tool's turn list; if the counts differ, look at the map before you go on. On freeway and long legs the geometry finds bends that are not turns (ramps, curving roads, driveways) and misses keep-left, keep-right and exit moves. There, pick the turns you need and place exits, interchanges and straight-on points at the nearest point on the line to the tool's location for them (side "" for straight-on, "L" or "R" for a keep or an exit).
+   - Images: one trip map, one map per leg and one overhead view per stop. Save each one next to the trip data file and give its name, like "leg1-map". Get them from the mapping connector. If an image can't be saved, leave the name in: the page shows a box that says the image is not available, and you show the map in the chat instead.
    - Lookup tips from test runs: if a hotel or venue name search returns the wrong place, search its street address instead. Check that each stop's routing point sits on the frontage you will use (a big venue's point can land on a stage door or a side street); if not, pick a point on the right street. Give departure times as local time with no offset (`2026-11-12T18:30`). On short city legs Mapbox may return no alternate; ask TomTom for alternatives with geometry, read its turns from the geometry, and name unnamed streets with a reverse geocode.
-4. **Write and run the build code** in Python with `reportlab` (and `pillow`), using the built-in Helvetica fonts so no font files are needed. Build the frame and page 1 first, look at it, then add the other pages one kind at a time.
+4. **Draw the PDF** with the PDF tools you already have, using the standard built-in Helvetica fonts so no font files are needed. Build the frame and page 1 first, look at it, then add the other pages one kind at a time.
 5. **Check the output.** Count the pages against what you worked out; if a page ran over, shorten the text on that page and build again. Look at each page as a picture before you hand the PDF over.
 
-**Check the route codes.** Print each route code's link. For each route, run the Mapbox directions tool through the same origin, points and destination and compare its turns with the strip page. Where it takes a different road, set that route's `waypoints` in the JSON by hand ([lon, lat] points, at most 3, each just past a turn it skipped, on the new street), and build again. In the LA and New York tests, 5 of 7 routes matched on the first try and the other 2 skipped a one-block jog. **Aim every Street View code.** For each leg, geocode the venue it drops off at (its building or main entrance, not the routing point) and give the leg `dropoff_view: {"look_at": [lon, lat]}`; layout.md section 10 says how the point and heading are worked out. Check each point is on the drop-off street and the heading faces the building.
+**Check the route codes.** Print each route code's link. For each route, ask the Mapbox directions tool for a route through the same origin, points and destination and compare its turns with the strip page. Where it takes a different road, set that route's `waypoints` in the JSON by hand ([lon, lat] points, at most 3, each just past a turn it skipped, on the new street), and build again. In the LA and New York tests, 5 of 7 routes matched on the first try and the other 2 skipped a one-block jog. **Aim every Street View code.** For each leg, geocode the venue it drops off at (its building or main entrance, not the routing point) and give the leg `dropoff_view: {"look_at": [lon, lat]}`; section 10 of the layout rules says how the point and heading are worked out. Check each point is on the drop-off street and the heading faces the building.
 
 Page numbers are worked out from the number of legs and stops: page 1 how to read, 2 cover, 3 trip map, then 1 page per leg map plus 1 strip page per route (4 pages per leg with 3 routes, the default; 3 with 2), medical, checklist, recon log and after-move note. A three-leg move is 19 pages with 3 routes; the DC sample is 16 pages because it was built with 2.
 
-If code can't run, write the same sections in text in the same order, and give the maps in the chat.
+If you can't make a PDF, write the same sections in text in the same order, and give the maps in the chat.
 
 ## Rules
 

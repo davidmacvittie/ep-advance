@@ -37,7 +37,7 @@
   ],
   [
    "Fire and EMS",
-   "DC Fire &amp; EMS Engine 23, 2119 G St NW: ~4 min to the venue"
+   "DC Fire and EMS Engine 23, 2119 G St NW: ~4 min to the venue"
   ],
   [
    "Police",
@@ -129,7 +129,7 @@
   "leave_label": "10:00: leave (event end)"
  },
  "overview": {
-  "image": "img/overview.jpg",
+  "image": "overview",
   "credit": "Imagery (c) Maxar (c) Mapbox (c) OpenStreetMap. North up. Entrance spots read from imagery: approximate. Service side not found."
  },
  "points": [
@@ -232,7 +232,7 @@
   "What else is on that night (no calendar found)"
  ],
  "couldnt_get": "The venue's own visit and accessibility pages wouldn't load for us, so the entrances come from imagery only, and there's nothing on box office, screening or the inside. No event calendar for Dec 12 could be read, and no source after Oct 1 confirmed whether the building has reopened. Get all of this from the event manager.",
- "sources": "Read Nov 15, 2026: kennedy-center.org parking page; NBC4 Washington and ABC News (both Oct 1, 2026) on the closure; Mapbox satellite imagery; sunset by NOAA formula; nearest help and drive times from Mapbox, typical traffic. Checklist ideas paraphrased from <i>Introduction to Executive Protection</i>, ch. 3, and the EPI course manual <i>Providing Executive Protection</i> (2020), ch. 4-5. The event, times and principal are made up for the test.",
+ "sources": "Read Nov 15, 2026: Kennedy Center parking page; NBC4 Washington and ABC News (both Oct 1, 2026) on the closure; Mapbox satellite imagery; sunset by NOAA formula; nearest help and drive times from Mapbox, typical traffic. Checklist ideas paraphrased from <i>Introduction to Executive Protection</i>, ch. 3, and the EPI course manual <i>Providing Executive Protection</i> (2020), ch. 4-5. The event, times and principal are made up for the test.",
  "map": {
   "center": [
    -77.056,

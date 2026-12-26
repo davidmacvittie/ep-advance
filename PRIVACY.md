@@ -1,21 +1,21 @@
 # Privacy policy: EP Advance
 
-Last updated: November 15, 2026
+Last updated: December 26, 2026
 
-EP Advance is a free Claude plugin by David MacVittie. It holds two skills, EP Route Planner and EP Site Advance.
+EP Advance is free and made by David MacVittie. It holds two skills, EP Route Planner and EP Site Advance.
 
 ## What the skills use
 
 - What you type into Claude: addresses, venue names, dates and times, and any names or notes you add.
-- Public information that Claude looks up for you with its own tools: web search and fetch, and the map, traffic and weather connectors you have connected (such as Mapbox, TomTom and AccuWeather). Those services handle requests under their own privacy policies.
+- Public information that Claude looks up for you: web pages, and maps, traffic and weather from the connectors you have turned on (such as Mapbox, TomTom and AccuWeather). Those services follow their own privacy policies.
 
 ## What the skills do with it
 
-- They build a PDF packet inside your Claude session. The skills ship no code. They tell Claude to write code that only draws the PDF in your session and makes no internet connections.
-- Nothing is sent to David MacVittie or to any other service run by the author.
-- Nothing is stored by the plugin. The packet stays in your Claude session and is yours to keep or delete.
-- The skills do not read passwords, API keys or other credentials.
+- They guide Claude to make a PDF packet inside your Claude session. EP Advance is made of written guidance and sample data only. Claude writes the drawing code for each packet in your session, and that code does not use the internet.
+- Nothing is sent to David MacVittie or to any service run by the author.
+- EP Advance stores nothing. The packet stays in your Claude session and is yours to keep or delete.
+- The skills never ask for your sign-in details and do not read them.
 
 ## Contact
 
-Questions about this policy: open an issue at https://github.com/davidmacvittie/ep-advance/issues
+For questions about this policy, leave a comment on the Issues tab of the ep-advance project on GitHub.

@@ -1,20 +1,20 @@
 # Route advance PDF: layout rules
 
-Read this file before you write the code that builds the packet. It gives every size, color and position, so each packet looks the same. The trip data comes from one JSON file shaped like `examples/dc-atlas.json` (fields in `schema.md`).
+Read this file before you draw the packet. It gives every size, color and position, so each packet looks the same. The trip data comes from one JSON file shaped like `examples/dc-atlas.json` (fields in `reference/schema.md`).
 
-Write the build code yourself, in Python with the `reportlab` library (and `pillow` to read image sizes). Build in this order and look at each page as you go: page frame, page 1, cover, trip map, one leg map page, one strip page, then the rest. Fix anything that does not match this layout before you hand the PDF over.
+You write the drawing code for each packet, with the PDF tools you already have. Build in this order and look at each page as you go: page frame, page 1, cover, trip map, one leg map page, one strip page, then the rest. Fix anything that does not match this layout before you hand the PDF over.
 
 ## 1. Page frame
 
 - **Paper:** US Letter. Portrait for every page except strip pages, which are landscape.
 - **Margins:** 0.65 in on every side (portrait). Landscape strip pages: content box starts 0.65 in from left, 0.6 in from bottom, and is (page width - 1.3 in) by (page height - 1.2 in), with no inner padding. Content width on portrait pages is called **W** below (8.5 in - 1.3 in = 7.2 in).
-- **Header bar on every page:** a navy band across the full page width, 0.42 in tall, at the very top. In it, at 0.65 in from the left and 0.27 in down from the top edge: `ROUTE ADVANCE  |  <code name>  |  <date label>` in bold 9 pt white (two spaces either side of each bar). If `meta.header_tag` is not empty, draw it right-aligned at 0.65 in from the right edge, same baseline, bold 8 pt amber.
+- **Header bar on every page:** a navy band across the full page width, 0.42 in tall, at the very top. In it, at 0.65 in from the left and 0.27 in down from the top edge: `ROUTE ADVANCE  |  <code name>  |  <date label>` in bold 9 pt white (two spaces either side of each bar). If `header_tag` in the `meta` section is not empty, draw it right-aligned at 0.65 in from the right edge, same baseline, bold 8 pt amber.
 - **Footer on every page:** 0.4 in up from the bottom edge. Left: the footer text ("Draft plan. Confirm by recon and current conditions before use.  Drive team only. Do not forward.") in 7.5 pt slate. Right-aligned at the right margin: "Page n".
 - PDF title "Route advance - <code name>".
 
 ## 2. Fonts
 
-Use the fonts built into reportlab, so no font files are needed: **Helvetica** for regular text, **Helvetica-Bold** for bold, semibold and extra-bold, **Helvetica-Oblique** for italic. Register them as one family so `<b>` inside a paragraph turns bold. Keep all text plain ASCII (straight quotes, no arrows or symbols); the built-in fonts have no other characters.
+Use the standard fonts every PDF has built in, so no font files are needed: **Helvetica** for regular text, **Helvetica-Bold** for bold, semibold and extra-bold, **Helvetica-Oblique** for italic. Register them as one family so `<b>` inside a paragraph turns bold. Keep all text plain ASCII (straight quotes, no arrows or symbols); the built-in fonts have no other characters.
 
 ## 3. Colors
 
@@ -58,7 +58,7 @@ Verdict text colors inside sentences: GREEN #2F7D57, AMBER #B7791F.
 - **Two columns:** two blocks side by side with an 18 pt gap (11 pt where two panels sit side by side).
 - **Key-value list:** label in bold 8 pt, value in 8 pt, top-aligned, a 0.3 pt line rule under each row except the last.
 - **Data table:** navy header row with white bold 8 pt text, rows in 8 pt with a 0.4 pt line under each, every second row pale, 5 pt side padding, 3.5 pt top and bottom.
-- **Image:** scaled to the given width, keeping its shape. If the file is missing, draw instead a pale box with a thin line border, the given width wide and half as tall, with "Image not available: <path>" centered in note style. Never fail the build over a missing image.
+- **Image:** scaled to the given width, keeping its shape. If the file is missing, draw instead a pale box with a thin line border, the given width wide and half as tall, with "Image not available: <name>" centered in note style. Never fail the build over a missing image.
 - **Map legend row:** one row across the width with equal columns, each an 18 pt swatch cell (a 14 by 5 pt color bar, or a 9 pt red spot) and its label in note style.
 - **Icon row:** a 11 pt icon, a 6 pt gap, then the text, top-aligned.
 - **Tick box line:** an empty 9 by 9 pt square with a 0.8 pt ink border, then the text in 8.8 / 11.4.
@@ -103,7 +103,7 @@ The whole page must fit on one page.
 
 ## 9. Page 2: Cover
 
-Kicker "DRIVE TEAM PACKET", H1 from `cover.title`, the intro line in note style, then:
+Kicker "DRIVE TEAM PACKET", H1 from the cover `title`, the intro line in note style, then:
 
 - **"General info"** panel, full width: two columns of key-value rows (Principal: "<code> (code name)", Date, Departs, Cars ("1 (default)" if empty), Routes per leg ("3 (default)"), Greeter at the event site ("None given"), Risk level: "<risk>. For reviewers; the plan is the same at any level."), then a 6 pt gap and the stops as a key-value list (label column 14% wide).
 - Below it, two panels side by side, the left one 56% of W:
@@ -113,20 +113,20 @@ Kicker "DRIVE TEAM PACKET", H1 from `cover.title`, the intro line in note style,
 
 ## 10. Page 3: Trip map
 
-Kicker "TRIP MAP", H1 from `trip_map.title`, the trip map image at 86% of W, a legend row, the caption in note style, 6 pt gap. Then:
+Kicker "TRIP MAP", H1 from the trip map `title`, the trip map image at 86% of W, a legend row, the caption in note style, 6 pt gap. Then:
 
 - H2 "Place codes: a pin and a Street View for each place". One column pair per place (the start, then the end of each leg, skipping a place within about 150 m of one already listed). Over each pair, centered: "**Name** (start and end)" or "(stop 1)", "(end)". Under it two QR boxes: **Location** ("pin, not directions") and **Street View** ("the curb"). A thin line separates places. QR size is the smaller of 66 pt and the column width less 16.
 - A note: "Each route's code, which loads the whole route into Google Maps, is on its strip page."
-- H2 "Events that touch the route", then up to three `events.key` lines as icon rows with the event icon, then `events.note` in note style.
+- H2 "Events that touch the route", then up to three lines from `key` in the `events` section as icon rows with the event icon, then its `note` in note style.
 
-**QR box:** the code centered, its label under it in bold 8.5 navy, the sub-label under that in 7.2 slate. Every QR code is also a tap link in the PDF over the same square. Use reportlab's own QR widget (error level L).
+**QR box:** the code centered, its label under it in bold 8.5 navy, the sub-label under that in 7.2 slate. Every QR code is also a tap link in the PDF over the same square. Draw it as vector squares with the PDF tool's own QR barcode (error level L).
 
-**Link formats:**
-- Location: `https://www.google.com/maps/search/?api=1&query=<lat>,<lon>` (5 decimals).
-- Street View: `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=<lat>,<lon>&heading=<whole degrees>&pitch=0`.
-- Route: `https://www.google.com/maps/dir/?api=1&origin=<lat>,<lon>&destination=<lat>,<lon>&travelmode=driving&waypoints=<lat>,<lon>%7C<lat>,<lon>` (origin and destination are the first and last points of the route's line).
+**Link formats**, all in the official Google Maps URLs format (secure link to the main Google site, the path, then a question mark, `api` set to 1 and the other values):
+- Location: the search form (path "maps/search/"), with `query` latitude,longitude (5 decimals).
+- Street View: the Street View form (path "maps/@"), with `map_action` pano, `viewpoint` latitude,longitude, `heading` in whole degrees and `pitch` 0.
+- Route: the directions form (path "maps/dir/"), with `origin` and `destination` (the first and last points of the route's line), `travelmode` driving, and `waypoints` as latitude,longitude pairs separated by an encoded vertical bar.
 
-**Street View point for a drop-off:** walk back from the end of the leg's primary line while the street keeps its direction (within 25 degrees) to find the last straight stretch. Put the point on the line, set back from the end by 40% of that stretch, at least 12 m and at most 30 m. Heading: from that point toward `dropoff_view.look_at`; with no `look_at`, face the right-hand curb (the left one if the arrive text says "on the left"). `dropoff_view.pt` and `heading` override by hand. For the start of a one-way trip, use the first point of leg 1's line, facing right of its first direction.
+**Street View point for a drop-off:** walk back from the end of the leg's primary line while the street keeps its direction (within 25 degrees) to find the last straight stretch. Put the point on the line, set back from the end by 40% of that stretch, at least 12 m and at most 30 m. Heading: from that point toward `look_at` in the leg's `dropoff_view`; with no `look_at`, face the right-hand curb (the left one if the arrive text says "on the left"). `pt` and `heading` there override by hand. For the start of a one-way trip, use the first point of leg 1's line, facing right of its first direction.
 
 ## 11. Leg map page (portrait, one per leg)
 
@@ -180,7 +180,7 @@ Panels are 18 pt apart.
 
 Kicker "RECON, DAY-OF AND COMMS", H1 "Checklist before the move", `intro_short` in note style, then numbered panels 14 pt apart, each holding a white rounded box of tick box lines (a 0.3 pt rule between lines):
 
-1. "1.  Recon drive": one line per `recon.rows` entry: "**<where>:** <confirm>".
+1. "1.  Recon drive": one line per entry in the recon `rows`: "**<where>:** <confirm>".
 2. "2.  Day before and day of": `day_of`.
 3. "3.  Comms": `comms_checks`.
 4. "4.  How sure are we": the `confidence` lines in note style (no boxes).
@@ -191,8 +191,8 @@ No paragraphs or tables.
 
 Kicker "FORM  |  FILL IN ON THE RECON DRIVE", H1 "Recon log: planned vs driven", a key-value list (Driven by / Date and time: "Same weekday and time of day as the move, if possible" / Vehicle). Then:
 
-- H2 "Routes": a form table with a navy header (Leg and route 27%, Planned min 10%, Driven min 10%, Planned mi 10%, Driven mi 10%, Traffic, closures, notes 33%), at least 6 rows, prefilled from `forms.recon_routes` in slate, a 0.5 pt line grid, row height 240 / rows (24 pt at most).
-- H2 "Red spots and stops": a form table (Spot or stop 30%, What we saw 45%, If blocked option driven? 25%), at least 6 rows of 26 pt, prefilled from `forms.recon_spots`.
+- H2 "Routes": a form table with a navy header (Leg and route 27%, Planned min 10%, Driven min 10%, Planned mi 10%, Driven mi 10%, Traffic, closures, notes 33%), at least 6 rows, prefilled from `recon_routes` in the `forms` section in slate, a 0.5 pt line grid, row height 240 / rows (24 pt at most).
+- H2 "Red spots and stops": a form table (Spot or stop 30%, What we saw 45%, If blocked option driven? 25%), at least 6 rows of 26 pt, prefilled from `recon_spots` there.
 - H2 "Day-before re-check": tick boxes in two columns: Closures and roadworks re-read / Events check re-run (page 3) / Forecast read / Rally point lobbies still open late / Changes since recon driven again / Packet updated and re-sent.
 
 ## 16. After-move note (form)

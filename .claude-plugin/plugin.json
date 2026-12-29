@@ -1,13 +1,15 @@
 {
   "name": "ep-advance",
-  "version": "1.4.4",
-  "description": "EP advance skills for small executive protection teams (1 to 3 people), by David MacVittie: one of the first skill sets built for EP. Now two skills, with more to come. EP Route Planner builds route advances for the drive team: visual leg maps, a primary and two alternate routes per leg with strip maps and QR codes, predictable spots with an if-blocked plan, hospital runs, rally points, an events check and a recon checklist. EP Site Advance builds a 7-page site advance for one venue: every public entrance as option 1, 2, 3 on an overview map, nearest help, a one-page advance checklist, entrance close-ups with Street View QR codes, and advance and after-event reports. Works best with the Mapbox, TomTom and AccuWeather connectors.",
+  "displayName": "EP Advance",
+  "version": "1.4.5",
+  "description": "Route and site advances for small executive protection teams (1 to 3 people), by David MacVittie. EP Route Planner builds the drive team's packet: a primary and two alternate routes per leg, hospital runs, rally points, maps and QR codes. EP Site Advance builds a 7-page packet for one venue: every public entrance, nearest help, a checklist and report forms. Works best with the Mapbox, TomTom and AccuWeather connectors.",
   "author": {
     "name": "David MacVittie"
   },
   "homepage": "https://github.com/davidmacvittie/ep-advance",
   "repository": "https://github.com/davidmacvittie/ep-advance",
   "license": "MIT",
+  "icon": "./assets/icon.png",
   "privacyPolicyUrl": "https://github.com/davidmacvittie/ep-advance/blob/main/PRIVACY.md",
   "keywords": [
     "executive-protection",
